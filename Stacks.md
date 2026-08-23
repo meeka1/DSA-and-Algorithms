@@ -59,3 +59,40 @@ Reasons for not using linked lists to implement stacks:
 - Extra memory: each stack elements must contain the address to the next element (the next linked list node);
 - Readability: the code might be harder to read and write because it is longer;
 
+#### Min Stack
+Min Stack is a regular stack but with a twist: you can always get the minimum element but in a constant time.
+
+How does it work?
+We use an auxiliary stack to keep track of minimum values.
+
+```
+class MinStack:
+
+    def __init__(self):
+        self.stack = []
+        self.minStack = []
+
+    def push(self, value: int) -> None:
+        self.stack.append(value)
+        min_val = min(value, self.minStack[-1] if self.minStack else value)
+        self.minStack.append(min_val)
+
+    def pop(self) -> None:
+        self.stack.pop()
+        self.minStack.pop()
+
+    def top(self) -> int:
+        return self.stack[-1]
+
+    def getMin(self) -> int:
+        return self.minStack[-1]
+```
+
+#### Monotonic Stack
+It is a stack that keeps its elements in a specific order - either ascending or descending. This is helpful when you need access to next greater or next smaller element.
+
+This kinda helps to reduce the time complexity of many problems from O(n^2) -> O(n)
+
+Monotonic increasing stack: problems like finding next smaller element
+Monotonic decreasing stack: problems like finding next bigger element
+

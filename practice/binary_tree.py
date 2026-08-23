@@ -53,9 +53,44 @@ class BinaryTreeNode:
             else:
                 return False
 
+    def find_max(self):
+        if self.right is None:
+            return self.data
+        return self.right.find_max()
+
+    def find_min(self):
+        if self.left is None:
+            return self.data
+        return self.left.find_min()
+
+    def delete_node(self, val):
+        print(val)
+        if val < self.data:
+            if self.left:
+                self.left = self.left.delete_node(val)
+        elif val > self.data:
+            if self.right:
+                self.right = self.right.delete_node(val)
+        else:
+            # node has no child
+            if self.left is None and self.right is None:
+                return None
+            # node has one child
+            elif self.left is None:
+                return self.right
+            # node has one child
+            elif self.right is None:
+                return self.left
+            # node has two children
+            else:
+                if self.right:
+                    return self.right.find_min()
+                self.right = self.right.delete_node()
+
 
 def build_tree(elements):
     root = BinaryTreeNode(elements[0])
+    print(root.data)
 
     for elem in elements[1:]:
         root.add_child(elem)
@@ -66,5 +101,5 @@ def build_tree(elements):
 if __name__ == "__main__":
     numbers = [17, 4, 1, 20, 9, 23, 18, 34]
     numbers_tree = build_tree(numbers)
-    print(numbers_tree.search(2))
+    print(numbers_tree.delete_node(2))
 

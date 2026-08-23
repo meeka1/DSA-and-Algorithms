@@ -88,3 +88,15 @@ def build_tree(elements):
     return root
 ```
 
+#### Deleting a node from a tree
+1. Delete node with no child;
+2. Delete node with one child;
+3. Delete node with two children
+
+#### Deleting a node with two children
+First approach:
+- Find a minimum element from the right subtree and copy that element 
+
+Second approach:
+- Find a maximum element from the left subtree and copy that element
+

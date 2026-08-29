@@ -1,5 +1,19 @@
 # Merge Sort
 
+def merge_sort(l):
+    if len(l) <= 1:
+        return l
+
+    mid = len(l) // 2
+    left_l = l[:mid]
+    right_l = l[mid:]
+
+    lsorted = merge_sort(left_l)
+    rsorted = merge_sort(right_l)
+
+    return merge_two_sorted_lists(lsorted, rsorted)
+
+
 def merge_two_sorted_lists(l1, l2):
     sorted_list = list()
     size_of_l1 = len(l1)
@@ -25,6 +39,6 @@ def merge_two_sorted_lists(l1, l2):
 
 
 if __name__ == "__main__":
-    l1 = [1, 5, 6, 11, 16]
-    l2 = [1, 2, 3, 4, 5, 6]
-    print(merge_two_sorted_lists(l1, l2))
+    # l1 = [1, 5, 6, 11, 9, 16]
+    l = [1, 5, 6, 11, 9, 16, 1, 2, 3, 4, 5, 4, 6]
+    print(merge_sort(l))
